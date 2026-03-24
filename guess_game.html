@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Number Guessing Game</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #494974;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* 🔢 Number background */
+    body::before {
+      content:
+        " 1   2   3   4   5   6   7   8   9   10 "
+        " 2   3   4   5   6   7   8   9   10  1 "
+        " 3   4   5   6   7   8   9   10  1   2 "
+        " 4   5   6   7   8   9   10  1   2   3 "
+        " 5   6   7   8   9   10  1   2   3   4 ";
+      
+      position: absolute;
+      inset: 0;
+      font-size: 90px;
+      line-height: 1.2;
+      letter-spacing: 25px;
+      word-spacing: 30px;
+      color: rgba(30, 9, 3, 0.25);
+      white-space: pre-wrap;
+      z-index: 0;
+      padding: 20px;
+      transform: rotate(-5deg);
+    }
+
+    /* 🎯 Game Card */
+    .game-box {
+      position: relative;
+      z-index: 1;
+      width: 90%;
+      max-width: 650px;
+      background: palevioletred;
+      border: 5px solid #34106b;
+      border-radius: 50px;
+      padding: 50px 35px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    h1 {
+      color: #24124d;
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+
+    .emoji {
+      font-size: 4rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      color: #24124d;
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 30px;
+      line-height: 1.5;
+    }
+
+    /* 🎮 Button */
+    button {
+      background: #d9ef63;
+      border: 2px solid #24124d;
+      padding: 12px 25px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #c4e63a;
+      transform: scale(1.05);
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="game-box">
+    <h1><br>Guessing Game</h1>
+
+    <div class="emoji">🤔</div>
+
+    <p>
+      Click the button to start the game<br>
+      and guess a number from 1 to 10.
+    </p>
+
+    <button onclick="startGame()">Start Game</button>
+  </div>
+
+  <script>
+    function startGame() {
+      let randomNumber = Math.floor(Math.random() * 10) + 1;
+      let maxAttempts = 3;
+
+      for (let i = 1; i <= maxAttempts; i++) {
+        let userGuess = Number(prompt("Attempt " + i + ": Enter a number between 1 and 10"));
+
+        if (userGuess === randomNumber) {
+          alert("🎉 Correct! You guessed the number!");
+          return;
+        } 
+        else if (userGuess > randomNumber) {
+          alert("Too high!");
+        } 
+        else {
+          alert("Too low!");
+        }
+      }
+
+      alert("Game Over! The correct number was " + randomNumber);
+    }
+  </script>
+
+</body>
+</html>
